@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RehabVerse - AI-Driven Physiotherapy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0d0c1d; }
+        .gradient-text {
+            background-image: linear-gradient(90deg, #d946ef, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(217, 70, 239, 0.1), rgba(124, 58, 237, 0.1));
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #d946ef, #7c3aed, #06b6d4);
+            transition: transform 0.2s;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.7);
+        }
+        .section-separator {
+            background: linear-gradient(90deg, #d946ef, #7c3aed, #06b6d4);
+            height: 2px;
+            width: 80px;
+            margin: 0 auto;
+        }
+        /* Custom image placeholders to match the AI/Skeletal theme */
+        .placeholder-image {
+            background-color: #1f1d3a;
+            border: 2px solid #7c3aed;
+            color: #d946ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border-radius: 1rem;
+        }
+        
+        /* CARD STYLES from booking portal */
+        .card-shadow-pink { box-shadow: 0 0 15px rgba(217, 70, 239, 0.5); }
+        .card-shadow-purple { box-shadow: 0 0 15px rgba(124, 58, 237, 0.7); }
+        .card-shadow-blue { box-shadow: 0 0 15px rgba(6, 182, 212, 0.6); }
+
+        /* MODAL STYLES: Full-screen overlay for the booking portal */
+        .booking-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 12, 29, 0.95); /* Dark background with slight transparency */
+            z-index: 60; 
+            overflow-y: auto;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 0;
+        }
+        .booking-content {
+            background-color: #1f1d3a;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 95%; 
+            width: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin-top: 3rem; /* Space from the top */
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-black/70 backdrop-blur-md shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- RehabVerse Logo linked to the top of the page (#hero) -->
+            <a href="#hero" class="text-2xl font-extrabold gradient-text hover:opacity-80 transition">RehabVerse</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-cyan-400 transition">About Us</a>
+                <a href="#services" class="hover:text-cyan-400 transition">Services</a>
+                <a href="#blog" class="hover:text-cyan-400 transition">Client Stories</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </div>
+            <!-- Top Right Button to OPEN the booking modal -->
+            <button onclick="document.getElementById('booking-modal').classList.remove('hidden')"
+                    class="cta-button px-4 py-2 text-sm font-semibold rounded-full shadow-lg text-white">
+                Online Booking
+            </button>
+            <!-- Mobile Menu Button (Hamburger) - Not functional in this prototype -->
+            <button class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="container mx-auto px-4 py-20 text-center min-h-screen flex flex-col justify-center">
+            <h2 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4">
+                Recovery Reimagined. <span class="gradient-text block">Physiotherapy, Powered by AI.</span>
+            </h2>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-10">
+                We blend advanced technology with compassionate care to transform rehabilitation from a chore into an empowering, engaging experience.
+            </p>
+            <!-- Updated CTA to point to the About section -->
+            <a href="#about" class="cta-button inline-block px-10 py-4 text-lg font-bold rounded-full shadow-xl mx-auto">
+                Learn More About Our Tech
+            </a>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 gradient-bg">
+            <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-4 gradient-text">The Future of Movement</h3>
+                    <div class="section-separator mx-0 mb-6"></div>
+                    <p class="text-gray-300 mb-4">
+                        RehabVerse is the culmination of medical expertise and machine learning. Traditional therapy is often subjective and inconsistent. We solve this by integrating AI algorithms and bio-feedback sensors to create **Personalized Adaptive Therapy** that evolves with your exact progress.
+                    </p>
+                    <p class="text-gray-300">
+                        Our goal is measurable precision, higher patient adherence through engaging VR exercises, and unprecedented access to world-class care, whether you're in-clinic or utilizing our tele-rehabilitation platform.
+                    </p>
+                </div>
+                <div class="placeholder-image h-64 md:h-96">
+                    [Placeholder Image: AI & Skeletal Structure Logo]
+                </div>
+            </div>
+        </section>
+
+        <!-- Services / Why We're Different Section -->
+        <section id="services" class="py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h3 class="text-4xl font-bold mb-4">Our Technology Ecosystem</h3>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-12">
+                    Objective data, immersive experiences, and continuous support define the RehabVerse difference.
+                </p>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Feature 1: AI Algorithms -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-purple-700/50">
+                        <span class="text-4xl gradient-text mb-3 inline-block">🤖</span>
+                        <h4 class="text-xl font-semibold mb-2">AI Algorithms</h4>
+                        <p class="text-gray-400 text-sm">Dynamically adjust rehabilitation plans through data-driven insights for optimal, efficient recovery.</p>
+                    </div>
+                    <!-- Feature 2: Virtual Reality -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-purple-700/50">
+                        <span class="text-4xl gradient-text mb-3 inline-block">👓</span>
+                        <h4 class="text-xl font-semibold mb-2">Virtual Reality (VR)</h4>
+                        <p class="text-gray-400 text-sm">Immersive environments enhance motivation and neuroplasticity during your therapy sessions.</p>
+                    </div>
+                    <!-- Feature 3: Wearable Sensors -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-purple-700/50">
+                        <span class="text-4xl gradient-text mb-3 inline-block">⌚</span>
+                        <h4 class="text-xl font-semibold mb-2">Wearable Sensors</h4>
+                        <p class="text-gray-400 text-sm">Track biomechanics in real-time, providing instant, precise corrective feedback during exercise.</p>
+                    </div>
+                    <!-- Feature 4: Tele-Rehab -->
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-purple-700/50">
+                        <span class="text-4xl gradient-text mb-3 inline-block">🏠</span>
+                        <h4 class="text-xl font-semibold mb-2">Tele-Rehabilitation</h4>
+                        <p class="text-gray-400 text-sm">Continuous care beyond clinic walls, ensuring accessibility for all patients, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Stories / Blog Section (Scroll-down) -->
+        <section id="blog" class="py-20">
+            <div class="container mx-auto px-4 text-center max-w-4xl">
+                <h3 class="text-4xl font-bold mb-4">Client Stories & Insights</h3>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-12">
+                    Hearing directly from our clients drives our mission. Here are the latest insights and testimonials.
+                </p>
+                <div class="space-y-8 text-left">
+                    <!-- Placeholder Blog Post 1 / Testimonial -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-purple-500 transition duration-300">
+                        <h4 class="text-2xl font-semibold mb-2 gradient-text">"I can finally run again." - R. Sharma</h4>
+                        <p class="text-gray-400 text-sm mb-4">*Posted by RehabVerse AI on November 13, 2025*</p>
+                        <p class="text-gray-300">
+                            "Before RehabVerse, my knee injury felt like a permanent limit. The personalized VR routines, tracked by the wearable sensors, made the therapy feel like a game. The precision data meant every exercise counted, and I wasn't just guessing. I went from pain to full marathon training in half the time I expected. Huge thanks to the team!"
+                        </p>
+                    </div>
+                    <!-- Placeholder Blog Post 2 / AI Insight -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-purple-500 transition duration-300">
+                        <h4 class="text-2xl font-semibold mb-2 gradient-text">Insight: The Role of Neuroplasticity in VR Rehab</h4>
+                        <p class="text-gray-400 text-sm mb-4">*AI-Driven Insight, November 10, 2025*</p>
+                        <p class="text-gray-300">
+                            Our AI is learning that highly immersive, goal-oriented tasks in VR aren't just feel better—they actively stimulate neuroplasticity. By turning repetitive movements into tasks like 'climbing a mountain,' we see faster, more profound neural pathway restructuring than with traditional methods. This is why adherence is up 40% among our VR users.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-900 border-t border-purple-900">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h3 class="text-4xl font-bold text-center mb-4">Connect With Our Team</h3>
+                <div class="section-separator mb-10"></div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl">
+                    <form action="#" method="POST" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-cyan-500 focus:ring-cyan-500 text-white" required>
+                        <input type="email" placeholder="Your Email" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-cyan-500 focus:ring-cyan-500 text-white" required>
+                        <textarea placeholder="Your Message or Inquiry" rows="4" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-cyan-500 focus:ring-cyan-500 text-white" required></textarea>
+                        <button type="submit" class="cta-button w-full py-3 font-bold rounded-lg text-white">
+                            Send Message
+                        </button>
+                    </form>
+                    <div class="mt-8 text-center text-gray-400">
+                        <p>📍 **Location:** [Your Clinic Address Here]</p>
+                        <p>📞 **Phone:** [Your Phone Number]</p>
+                        <p>📧 **Email:** contact@[yourdomain].com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black border-t border-purple-900">
+        <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+            &copy; 2025 RehabVerse. All rights reserved. | Powered by Innovation & Compassion.
+        </div>
+    </footer>
+
+
+    <!-- ======================================================= -->
+    <!-- Online Booking Portal MODAL (The hidden "new portal")   -->
+    <!-- ======================================================= -->
+    <div id="booking-modal" class="booking-overlay hidden">
+        <div class="booking-content">
+            <!-- Close Button -->
+            <button onclick="document.getElementById('booking-modal').classList.add('hidden')" 
+                    class="absolute top-4 right-4 text-gray-400 hover:text-white transition duration-200">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h3 class="text-3xl font-extrabold text-white mb-8 text-center">1. Online Booking (Select Plan)</h3>
+
+            <!-- Free Trial Selection Section -->
+            <h4 class="text-xl font-semibold mb-6 text-gray-300 text-center">Choose Your Free Trial</h4>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                
+                <!-- Card 1: Individual Session -->
+                <div class="bg-gray-900 p-6 rounded-xl card-shadow-pink border border-pink-700/50 flex flex-col justify-between">
+                    <div>
+                        <h5 class="text-xl font-bold text-pink-400 mb-2">Individual Session</h5>
+                        <p class="text-5xl font-extrabold text-pink-500 mb-4">FREE</p>
+                        <p class="text-xs text-gray-400 mb-4">Trial (Original: ₹700/Session)</p>
+                        <ul class="text-sm text-left space-y-2 mb-6 text-gray-300">
+                            <li class="flex items-start"><span class="text-pink-500 mr-2">✓</span> Single one-on-one session.</li>
+                            <li class="flex items-start"><span class="text-pink-500 mr-2">✓</span> Comprehensive assessment and plan overview.</li>
+                            <li class="flex items-start"><span class="text-pink-500 mr-2">✓</span> Full Portal Access (future).</li>
+                        </ul>
+                    </div>
+                    <button class="bg-pink-600 hover:bg-pink-700 py-3 font-bold rounded-lg text-white transition duration-200">
+                        Select Trial
+                    </button>
+                </div>
+
+                <!-- Card 2: Monthly Membership (Recommended) -->
+                <div class="bg-gray-900 p-6 rounded-xl card-shadow-purple border-2 border-purple-500 flex flex-col justify-between relative">
+                    <span class="absolute top-0 right-0 bg-yellow-500 text-black text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl">RECOMMENDED</span>
+                    <div>
+                        <h5 class="text-xl font-bold text-purple-400 mb-2 mt-2">Monthly Membership</h5>
+                        <p class="text-5xl font-extrabold text-purple-500 mb-4">FREE</p>
+                        <p class="text-xs text-gray-400 mb-4">Limited Access (Original: ₹15,000/Month)</p>
+                        <ul class="text-sm text-left space-y-2 mb-6 text-gray-300">
+                            <li class="flex items-start"><span class="text-purple-500 mr-2">✓</span> Unlimited digital check-ins.</li>
+                            <li class="flex items-start"><span class="text-purple-500 mr-2">✓</span> Full access to AI motion analysis.</li>
+                            <li class="flex items-start"><span class="text-purple-500 mr-2">✓</span> Priority booking slots.</li>
+                        </ul>
+                    </div>
+                    <button class="bg-purple-600 hover:bg-purple-700 py-3 font-bold rounded-lg text-white transition duration-200">
+                        Select Trial
+                    </button>
+                </div>
+                
+                <!-- Card 3: Annual Commitment -->
+                <div class="bg-gray-900 p-6 rounded-xl card-shadow-blue border border-cyan-500/50 flex flex-col justify-between">
+                    <div>
+                        <h5 class="text-xl font-bold text-cyan-400 mb-2">Annual Commitment</h5>
+                        <p class="text-5xl font-extrabold text-cyan-500 mb-4">FREE</p>
+                        <p class="text-xs text-gray-400 mb-4">Limited Access (Original: ₹1,60,000/Annual)</p>
+                        <ul class="text-sm text-left space-y-2 mb-6 text-gray-300">
+                            <li class="flex items-start"><span class="text-cyan-500 mr-2">✓</span> Everything in the Monthly Plan.</li>
+                            <li class="flex items-start"><span class="text-cyan-500 mr-2">✓</span> Two dedicated video consultation credits.</li>
+                            <li class="flex items-start"><span class="text-cyan-500 mr-2">✓</span> Exclusive early access to portal features.</li>
+                        </ul>
+                    </div>
+                    <button class="bg-cyan-600 hover:bg-cyan-700 py-3 font-bold rounded-lg text-white transition duration-200">
+                        Select Trial
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Booking Form Section -->
+            <div class="pt-8 border-t border-gray-700 mt-12">
+                <h4 class="text-2xl font-bold gradient-text mb-6 text-center">2. Book Your Session</h4>
+                <p class="text-gray-400 mb-6 text-sm text-center">Please provide your details, and a specialist will contact you to confirm your free trial session.</p>
+                <form action="#" method="POST" class="space-y-4 max-w-lg mx-auto">
+                    <input type="text" placeholder="Your Name" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-purple-500 focus:ring-purple-500 text-white" required>
+                    <input type="email" placeholder="Your Email" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-purple-500 focus:ring-purple-500 text-white" required>
+                    <input type="tel" placeholder="Phone Number" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-purple-500 focus:ring-purple-500 text-white" required>
+                    <textarea placeholder="Brief about the problem (e.g., knee pain, post-op rehab, etc.)" rows="3" class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 focus:border-purple-500 focus:ring-purple-500 text-white" required></textarea>
+                    <button type="submit" class="cta-button w-full py-3 font-bold rounded-lg text-white">
+                        Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ensure smooth scrolling works for the logo link and navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Hide the contact section's original form, as we only want the modal access
+        // document.getElementById('contact-form-original').style.display = 'none';
+
+    </script>
+</body>
+</html>
